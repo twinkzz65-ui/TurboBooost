@@ -1,0 +1,56 @@
+.app-shell {
+  min-height: 100%;
+  padding-top: var(--safe-top);
+}
+
+.top {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-bottom: 0.5px solid var(--sep);
+  font-size: 17px;
+}
+
+.catalog {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.card {
+  background: var(--field);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+}
+
+.card .em {
+  font-size: 40px;
+}
+
+.card .nm {
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.card .pr {
+  color: var(--blue);
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.card .serial {
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 4px;
+}
+
+.catalog-empty {
+  grid-column: 1 / -1;
+  color: var(--sub);
+  text-align: center;
+  padding: 40px 16px;
+}

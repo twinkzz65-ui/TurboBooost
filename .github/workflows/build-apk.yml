@@ -1,0 +1,65 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Prepare web assets for Capacitor
+        run: |
+          mkdir -p android-wrapper/www
+          cp -r web/* android-wrapper/www/
+          # point API to production if set
+          if [ -n "${{ vars.WEBAPP_URL }}" ]; then
+            echo "Using WEBAPP_URL=${{ vars.WEBAPP_URL }}"
+          fi
+
+      - name: Install Capacitor tooling
+        working-directory: android-wrapper
+        run: |
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "Gifts Marketplace" "com.gifts.marketplace" --web-dir www || true
+          # ensure config
+          node -e "
+            const fs=require('fs');
+            const cfg={
+              appId:'com.gifts.marketplace',
+              appName:'Gifts Marketplace',
+              webDir:'www',
+              server:{ androidScheme:'https' }
+            };
+            fs.writeFileSync('capacitor.config.json', JSON.stringify(cfg,null,2));
+          "
+          npx cap add android || true
+          npx cap sync android
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build debug APK
+        working-directory: android-wrapper/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: android-wrapper/android/app/build/outputs/apk/debug/*.apk

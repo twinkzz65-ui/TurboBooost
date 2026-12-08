@@ -1,0 +1,9 @@
+node_modules/
+.env
+dist/
+android-wrapper/android/
+android-wrapper/node_modules/
+android-wrapper/www/
+*.apk
+*.aab
+.DS_Store

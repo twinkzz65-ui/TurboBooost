@@ -1,0 +1,9 @@
+{
+  "appId": "com.gifts.marketplace",
+  "appName": "Gifts Marketplace",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": ["*.onrender.com"]
+  }
+}

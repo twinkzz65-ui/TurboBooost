@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#ffffff">
+  <title>Gifts</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div id="auth" class="auth">
+    <section class="screen on" id="sc-welcome" data-screen="welcome">
+      <div class="welcome">
+        <div class="logo" aria-hidden="true">✈️</div>
+        <h1>Gifts Marketplace</h1>
+        <p class="sub">Коллекционные подарки Telegram.<br>Быстро. Безопасно. Удобно.</p>
+        <button type="button" class="btn primary full" id="btn-start">Start Messaging</button>
+      </div>
+    </section>
+
+    <section class="screen" id="sc-phone" data-screen="phone">
+      <header class="ah">
+        <button type="button" class="back" data-back aria-label="Назад">‹</button>
+        <span></span>
+        <button type="button" class="next disabled" id="btn-phone-next" aria-label="Далее">›</button>
+      </header>
+      <div class="pad">
+        <h2>Your Phone</h2>
+        <p class="hint">Please confirm your country code and enter your phone number.</p>
+        <button type="button" class="country-row" id="btn-country">
+          <span id="country-name">Russia</span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+        <div class="phone-row">
+          <span class="dial" id="dial">+7</span>
+          <input id="phone-input" type="tel" inputmode="numeric" autocomplete="tel"
+                 placeholder="912 345-67-89" maxlength="15" aria-label="Phone number">
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="sc-countries" data-screen="countries">
+      <header class="ah">
+        <button type="button" class="back" data-back aria-label="Назад">‹</button>
+        <b>Country</b>
+        <span class="ah-spacer"></span>
+      </header>
+      <div class="search-bar">
+        <input id="country-q" type="search" placeholder="Search" autocomplete="off" aria-label="Search country">
+      </div>
+      <div class="country-list" id="country-list" role="listbox"></div>
+    </section>
+
+    <section class="screen" id="sc-code" data-screen="code">
+      <header class="ah">
+        <button type="button" class="back" data-back aria-label="Назад">‹</button>
+        <span></span>
+        <span class="ah-spacer"></span>
+      </header>
+      <div class="pad center">
+        <h2 id="code-title">+7 912 345-67-89</h2>
+        <p class="hint">We have sent you a message with the code.</p>
+        <div class="code-boxes" id="code-boxes" role="group" aria-label="Verification code">
+          <input maxlength="1" inputmode="numeric" pattern="[0-9]" class="cb" aria-label="Digit 1">
+          <input maxlength="1" inputmode="numeric" pattern="[0-9]" class="cb" aria-label="Digit 2">
+          <input maxlength="1" inputmode="numeric" pattern="[0-9]" class="cb" aria-label="Digit 3">
+          <input maxlength="1" inputmode="numeric" pattern="[0-9]" class="cb" aria-label="Digit 4">
+          <input maxlength="1" inputmode="numeric" pattern="[0-9]" class="cb" aria-label="Digit 5">
+        </div>
+        <p class="hint small" id="code-status">Get the number &amp; code in the bot, then type it here.</p>
+        <button type="button" class="link" id="btn-resend">Didn't get the code?</button>
+      </div>
+    </section>
+
+    <section class="screen" id="sc-profile" data-screen="profile">
+      <header class="ah">
+        <button type="button" class="back" data-back style="visibility:hidden" aria-hidden="true">‹</button>
+        <b>Your Name</b>
+        <button type="button" class="next" id="btn-profile-done" aria-label="Done">›</button>
+      </header>
+      <div class="pad">
+        <p class="hint">Enter your name and add a profile photo.</p>
+        <button type="button" class="avatar-pick" id="avatar-pick" aria-label="Avatar">
+          <span id="avatar-letter">+</span>
+        </button>
+        <input class="field" id="first-name" type="text" placeholder="First Name" maxlength="64" autocomplete="given-name">
+        <input class="field" id="last-name" type="text" placeholder="Last Name" maxlength="64" autocomplete="family-name">
+        <p class="hint small">By signing up, you agree to the Terms of Service.</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="confirm" class="modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <p class="sheet-title" id="confirm-title">Is this the correct number?</p>
+      <p class="sheet-phone" id="confirm-phone">+7 912 345-67-89</p>
+      <div class="sheet-actions">
+        <button type="button" id="confirm-edit">Edit</button>
+        <button type="button" id="confirm-ok" class="blue">Yes</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell" hidden>
+    <header class="top">
+      <b>Gifts</b>
+      <button type="button" id="btn-logout" class="text">Выйти</button>
+    </header>
+    <main id="catalog" class="catalog" aria-live="polite"></main>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
